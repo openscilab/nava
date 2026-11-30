@@ -1,2 +1,2 @@
 art==6.5
-typio==1.4
+typio==1.5
