@@ -77,12 +77,8 @@ def _run(args: argparse.Namespace) -> None:
     if args.version or args.v:
         print(NAVA_VERSION)
     elif args.filename or args.file:
-        file_name = args.filename
-        if args.file:
-            file_name = args.file
-        loop = args.loop
-        engine = Engine(args.engine)
-        _play_cli(file_name, loop=loop, engine=engine)
+        file_name = args.file or args.filename
+        _play_cli(file_name, loop=args.loop, engine=Engine(args.engine))
     else:
         _print_nava_help()
 

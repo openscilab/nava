@@ -4,7 +4,7 @@ r"""
 >>> import sys
 >>> import nava.cli as cli
 >>> from nava.cli import _parse_args, main
->>> from nava.params import NAVA_VERSION
+>>> from nava.params import NAVA_VERSION, Engine
 >>> test_sound_path = os.path.join("others", "test.wav")
 >>> cli._play_cli(test_sound_path)
 >>> cli._play_cli("test2.wav")
@@ -91,4 +91,10 @@ Error: Given sound file doesn't exist.
 ...     cli._parse_args = original_parse_args
 See you. Bye!
 EXIT_CODE 1
+>>> original_play_cli = cli._play_cli
+>>> cli._play_cli = lambda sound_path, loop=False, engine=Engine.AUTO: print(sound_path, loop, engine.value)
+>>> sys.argv = ['nava', 'test.wav', '--file', 'test2.wav', '--loop', '--engine', 'alsa']
+>>> cli._run(_parse_args())
+test2.wav True alsa
+>>> cli._play_cli = original_play_cli
 """
