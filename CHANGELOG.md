@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - CLI argument handling simplified
 - Test system modified
+- Engine check in `NavaThread.run` method simplified 
 ## [1.0] - 2026-11-23
 ### Added
 - `NavaValidationError` class

@@ -51,7 +51,7 @@ class NavaThread(threading.Thread):
         """Run target function."""
         try:
             if self._target is not None:
-                if self._engine == Engine.WINSOUND or self._engine == Engine.WINMM:
+                if self._engine in (Engine.WINSOUND, Engine.WINMM):
                     self._target(*self._args, **self._kwargs)
                 else:
                     while True:
