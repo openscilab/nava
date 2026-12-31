@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Nava thread."""
 
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 import threading
 from .params import Engine, SOUND_FILE_PLAY_ERROR
 from .errors import NavaPlayError
@@ -25,6 +25,11 @@ class NavaThread(threading.Thread):
         self._force_stop = False
         self._engine = engine
         self._nava_exception = None
+
+    @property
+    def exception(self) -> Optional[Exception]:
+        """Return the original playback exception or None if no error has occurred."""
+        return self._nava_exception
 
     def _terminate_process(self) -> None:
         """Terminate play process and clean up its standard streams."""
@@ -59,8 +64,8 @@ class NavaThread(threading.Thread):
                         self._play_process.wait()
                         if not self._loop:
                             break
-        except Exception:  # pragma: no cover
-            self._nava_exception = SOUND_FILE_PLAY_ERROR
+        except Exception as exc:
+            self._nava_exception = exc
             raise NavaPlayError(SOUND_FILE_PLAY_ERROR)
 
     def stop(self) -> None:

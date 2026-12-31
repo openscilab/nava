@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - CLI argument handling simplified
 - Test system modified
 - Engine check in `NavaThread.run` method simplified 
+### Fixed
+- Original asynchronous playback errors are available through `NavaThread.exception` after `join()`
 ## [1.0] - 2026-11-23
 ### Added
 - `NavaValidationError` class
