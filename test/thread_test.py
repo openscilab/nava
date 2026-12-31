@@ -27,7 +27,7 @@ def test_async_wait_error():
         assert worker.join(timeout=5) is None
         assert not worker.is_alive()
         assert worker.exception is error
-        assert type(worker.exception) is OSError
+        assert isinstance(worker.exception, OSError)
         assert str(worker.exception) == "mock wait failed"
 
 
