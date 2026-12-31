@@ -45,4 +45,13 @@ nava.errors.NavaValidationError: `engine` type must be `Engine` enum.
 Traceback (most recent call last):
     ...
 nava.errors.NavaPlayError: Sound can not play due to some issues.
+>>> from unittest.mock import Mock
+>>> from nava import Engine
+>>> from nava.thread import NavaThread
+>>> boom = RuntimeError("boom")
+>>> t = NavaThread(False, Engine.WINMM, target=Mock(side_effect=boom))
+>>> t.start()
+>>> t.join()
+>>> isinstance(t.exception, Exception) and t.exception is boom
+True
 """
